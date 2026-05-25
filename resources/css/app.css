@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+.institution-card {
+    will-change: transform, opacity;
+}
+
+.admin-row {
+    opacity: 1;
+}
+
+.ProseMirror {
+    outline: none;
+    min-height: 400px;
+}
+
+.ProseMirror h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.ProseMirror p {
+    margin-bottom: 1rem;
+}
+
+.ProseMirror ul {
+    padding-left: 1.5rem;
+    list-style: disc;
+}
+
+.story-card h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    color: #0f172a;
+}
+
+.story-card p {
+    margin-bottom: 1.5rem;
+}
