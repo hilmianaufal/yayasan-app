@@ -20,26 +20,24 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
-        if (Auth::guard('admin')->attempt($credentials)) {
-
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect('/admin/ppdb');
+            return redirect('/admin/dashboard');
         }
 
         return back()->withErrors([
             'email' => 'Email atau password salah.',
-        ]);
+        ])->onlyInput('email');
     }
 
     public function logout(Request $request)
     {
-        Auth::guard('admin')->logout();
+        Auth::logout();
 
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.dashboard');
+        return redirect('/admin/login');
     }
 }

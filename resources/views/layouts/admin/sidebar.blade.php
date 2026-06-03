@@ -35,18 +35,28 @@
 
     <div class="border-b border-emerald-100 p-6">
         <div class="flex items-center gap-4">
-            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-lime-500 text-2xl font-black text-white shadow-xl shadow-emerald-600/25">
-                Y
-            </div>
 
+            {{-- Logo --}}
+            @if ($websiteSetting?->logo)
+                <img src="{{ asset($websiteSetting->logo) }}"
+                    class="h-14 w-14 shrink-0 rounded-2xl bg-white object-cover shadow-xl shadow-emerald-600/20">
+            @else
+                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-lime-500 text-2xl font-black text-white shadow-xl shadow-emerald-600/25">
+                    Y
+                </div>
+            @endif
+
+            {{-- Text --}}
             <div class="min-w-0">
-                <h2 class="truncate text-lg font-black text-slate-900">
-                    Admin Yayasan
+                <h2 class="text-lg font-black text-slate-900">
+                    {{ $websiteSetting?->site_name ?? 'Admin Yayasan' }}
                 </h2>
-                <p class="truncate text-xs font-bold text-slate-500">
-                    Premium Panel
+
+                <p class="text-xs font-bold text-slate-500">
+                    {{ $websiteSetting?->tagline ?? 'Premium Panel' }}
                 </p>
             </div>
+
         </div>
     </div>
 

@@ -9,12 +9,12 @@ use Illuminate\Support\Facades\Auth;
 
 class AdminMiddleware
 {
-    public function handle(Request $request, Closure $next): Response
-    {
-        if (!Auth::guard('admin')->check()) {
-            return redirect('/admin/login');
-        }
+        public function handle($request, Closure $next)
+        {
+            if (! Auth::check()) {
+                return redirect('/admin/login');
+            }
 
-        return $next($request);
-    }
+            return $next($request);
+        }
 }

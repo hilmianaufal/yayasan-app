@@ -257,6 +257,76 @@ window.addEventListener('load', () => {
         ease: 'power3.out',
     });
 
+
+    // ========================================
+// HERO UTAMA
+// ========================================
+
+const heroTl = gsap.timeline();
+
+heroTl
+.from('.main-hero-badge', {
+    opacity: 0,
+    y: 25,
+    scale: 0.9,
+    duration: 0.8,
+    ease: 'back.out(1.7)',
+})
+.from('.main-hero-title', {
+    opacity: 0,
+    y: 60,
+    duration: 1,
+    ease: 'power3.out',
+}, '-=0.4')
+.from('.main-hero-text', {
+    opacity: 0,
+    y: 30,
+    duration: 0.8,
+    ease: 'power3.out',
+}, '-=0.6')
+.from('.main-hero-button', {
+    opacity: 0,
+    y: 30,
+    scale: 0.95,
+    duration: 0.7,
+    stagger: 0.12,
+    ease: 'back.out(1.7)',
+}, '-=0.5')
+
+.from('.main-hero-card', {
+    opacity: 1,
+    y: 40,
+    scale: 0.92,
+    duration: 0.8,
+    stagger: 0.1,
+    ease: 'power3.out',
+}, '-=0.4')
+
+.from('.hero-visual', {
+    opacity: 0,
+    x: 70,
+    scale: 0.96,
+    duration: 1,
+    ease: 'power3.out',
+}, '-=1');
+
+gsap.to('.hero-visual', {
+    y: -10,
+    duration: 3,
+    repeat: -1,
+    yoyo: true,
+    ease: 'sine.inOut',
+});
+
+gsap.to('.main-hero-card', {
+    y: -6,
+    duration: 2.5,
+    repeat: -1,
+    yoyo: true,
+    stagger: 0.12,
+    ease: 'sine.inOut',
+});
+
     document.querySelectorAll('.counter').forEach((counter) => {
         let target = Number(counter.dataset.target);
 
@@ -719,6 +789,62 @@ gsap.from('.hero-visual', {
 gsap.to('.hero-visual', {
     y: -16,
     duration: 3,
+    repeat: -1,
+    yoyo: true,
+    ease: 'sine.inOut',
+});
+
+// ========================================
+// HERO MAIN PREMIUM ANIMATION
+// ========================================
+
+gsap.from('.hero-badge', {
+    opacity: 0,
+    y: 30,
+    scale: 0.9,
+    duration: 0.9,
+    ease: 'back.out(1.7)',
+});
+
+gsap.from('.hero-title', {
+    opacity: 0,
+    y: 70,
+    duration: 1.1,
+    delay: 0.2,
+    ease: 'power3.out',
+});
+
+gsap.from('.hero-text', {
+    opacity: 0,
+    y: 40,
+    duration: 0.9,
+    delay: 0.45,
+    ease: 'power3.out',
+});
+
+gsap.from('.hero-button', {
+    opacity: 0,
+    y: 35,
+    scale: 0.95,
+    duration: 0.8,
+    delay: 0.65,
+    stagger: 0.15,
+    ease: 'back.out(1.7)',
+});
+
+gsap.from('.hero-card', {
+    opacity: 0,
+    y: 50,
+    scale: 0.92,
+    duration: 0.9,
+    delay: 0.85,
+    stagger: 0.14,
+    ease: 'power3.out',
+});
+
+gsap.to('.hero-badge', {
+    y: -6,
+    duration: 2.5,
     repeat: -1,
     yoyo: true,
     ease: 'sine.inOut',
